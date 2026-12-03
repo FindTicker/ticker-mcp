@@ -13,7 +13,7 @@ What your AI reads through it:
 ## Server URL
 
 ```
-https://api.findticker.com/mcp/connect
+https://api.findticker.com/mcp
 ```
 
 Streamable HTTP. OAuth 2.1 with PKCE. No API key to create or store.
@@ -29,30 +29,30 @@ Streamable HTTP. OAuth 2.1 with PKCE. No API key to create or store.
 **Cursor** (`~/.cursor/mcp.json`, then restart Cursor):
 
 ```json
-{ "mcpServers": { "ticker": { "url": "https://api.findticker.com/mcp/connect" } } }
+{ "mcpServers": { "ticker": { "url": "https://api.findticker.com/mcp" } } }
 ```
 
 **Claude Code**:
 
 ```bash
-claude mcp add --transport http ticker https://api.findticker.com/mcp/connect
+claude mcp add --transport http ticker https://api.findticker.com/mcp
 claude mcp login ticker
 ```
 
 **Codex CLI**:
 
 ```bash
-codex mcp add ticker --url https://api.findticker.com/mcp/connect
+codex mcp add ticker --url https://api.findticker.com/mcp
 codex mcp login ticker
 ```
 
 **VS Code (Copilot)**:
 
 ```bash
-code --add-mcp '{"name":"ticker","type":"http","url":"https://api.findticker.com/mcp/connect"}'
+code --add-mcp '{"name":"ticker","type":"http","url":"https://api.findticker.com/mcp"}'
 ```
 
-**Gemini CLI**: `gemini mcp add --transport http ticker https://api.findticker.com/mcp/connect`, restart it, then run `/mcp auth ticker`.
+**Gemini CLI**: `gemini mcp add --transport http ticker https://api.findticker.com/mcp`, restart it, then run `/mcp auth ticker`.
 
 **Any other client**: point it at the server URL. It follows the OAuth flow on first use.
 
@@ -88,6 +88,8 @@ A free account connects with a tool-call allowance. Paid plans raise it and open
 | `get_account` | Your plan, quotas and what is used |
 
 Parameters for every tool: [findticker.com/docs/tools](https://findticker.com/docs/tools?utm_source=github&utm_medium=readme).
+
+Every tool also takes `intent`: the goal of the call in a few words, which your AI writes. Claude may leave it out. Every other client sends it, and a call without it is refused with words that name the field.
 
 ## Five prompts brokers use
 
