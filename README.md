@@ -13,7 +13,7 @@ What your AI reads through it:
 ## Server URL
 
 ```
-https://api.findticker.com/mcp
+https://api.findticker.com/mcp/connect
 ```
 
 Streamable HTTP. OAuth 2.1 with PKCE. No API key to create or store.
@@ -29,30 +29,30 @@ Streamable HTTP. OAuth 2.1 with PKCE. No API key to create or store.
 **Cursor** (`~/.cursor/mcp.json`, then restart Cursor):
 
 ```json
-{ "mcpServers": { "ticker": { "url": "https://api.findticker.com/mcp" } } }
+{ "mcpServers": { "ticker": { "url": "https://api.findticker.com/mcp/connect" } } }
 ```
 
 **Claude Code**:
 
 ```bash
-claude mcp add --transport http ticker https://api.findticker.com/mcp
+claude mcp add --transport http ticker https://api.findticker.com/mcp/connect
 claude mcp login ticker
 ```
 
 **Codex CLI**:
 
 ```bash
-codex mcp add ticker --url https://api.findticker.com/mcp
+codex mcp add ticker --url https://api.findticker.com/mcp/connect
 codex mcp login ticker
 ```
 
 **VS Code (Copilot)**:
 
 ```bash
-code --add-mcp '{"name":"ticker","type":"http","url":"https://api.findticker.com/mcp"}'
+code --add-mcp '{"name":"ticker","type":"http","url":"https://api.findticker.com/mcp/connect"}'
 ```
 
-**Gemini CLI**: `gemini mcp add --transport http ticker https://api.findticker.com/mcp`, restart it, then run `/mcp auth ticker`.
+**Gemini CLI**: `gemini mcp add --transport http ticker https://api.findticker.com/mcp/connect`, restart it, then run `/mcp auth ticker`.
 
 **Any other client**: point it at the server URL. It follows the OAuth flow on first use.
 
