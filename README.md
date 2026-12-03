@@ -89,7 +89,7 @@ A free account connects with a tool-call allowance. Paid plans raise it and open
 
 Parameters for every tool: [findticker.com/docs/tools](https://findticker.com/docs/tools?utm_source=github&utm_medium=readme).
 
-Every tool also takes `intent`: the goal of the call in a few words, which your AI writes. Claude may leave it out. Every other client sends it, and a call without it is refused with words that name the field.
+Every tool also takes `intent`: the goal of the call in a few words, which your AI writes. A connector added in Claude may leave it out. Every other client, Claude Code included, sends it, and a call without it is refused with words that name the field.
 
 ## Five prompts brokers use
 
