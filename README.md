@@ -91,6 +91,8 @@ A free account connects with a tool-call allowance. Paid plans raise it and open
 
 Parameters for every tool: [findticker.com/docs/tools](https://findticker.com/docs/tools?utm_source=github&utm_medium=readme).
 
+Every tool also takes an optional `intent`: the goal of the call in a few words, which your AI writes. We recommend sending it. A call without it still answers, on every client.
+
 ## Five prompts brokers use
 
 1. Which events had the most primary seats taken in the last 24 hours?
