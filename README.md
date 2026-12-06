@@ -79,6 +79,8 @@ A free account connects with a tool-call allowance. Paid plans raise it and open
 | `get_sales` | Completed resale sales and primary seats taken, for one event, performer or venue, or ranked across the market |
 | `get_performer_analytics` | A performer's numbers and history across their shows |
 | `get_venue_schedule` | A venue's upcoming events with sale dates and the lowest price |
+| `check_coverage` | Up to 1,000 events at once, by id or event link: the event each one names and the markets Ticker reads for it |
+| `get_sh_fee_index` | The fee rate StubHub adds to listings, as an index over time or as one event's rate |
 | `research_event` | Recent dated news coverage of an event and its performers |
 | `search_docs` | The parts of Ticker's docs that answer a question, each with its page and heading |
 | `watch_event`, `unwatch_event`, `list_watchlist` | Star an event and set its alerts, stop watching, list what you watch |
