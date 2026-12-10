@@ -22,7 +22,7 @@ Streamable HTTP. OAuth 2.1 with PKCE. No API key to create or store.
 
 **Claude** (any plan, Free included): Customize, Connectors, select +, find Ticker, Connect. In a chat, open + and Connectors and switch Ticker on. On Team and Enterprise an owner adds Ticker first.
 
-**ChatGPT**: Plugins, select +, then Add custom MCP server. Name it Ticker, paste the server URL under Connection, choose OAuth, accept the warning, then Create as a plugin. Install it and sign in. In a new chat, type @ and pick Ticker. No Add custom MCP server in the menu? Turn on Developer mode in Settings first.
+**ChatGPT** (any plan, web, desktop and mobile): open [Ticker in ChatGPT's plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ace848683388191b9d2aa33553923eb) (or open Plugins and search for Ticker). Select Install plugin, then sign in to Ticker and approve access. In a chat, type @ and pick Ticker, or just ask. Workspace without the Ticker plugin? Add it as a custom MCP server instead: Plugins, select +, then Add custom MCP server, paste the server URL, choose OAuth, then Create as a plugin (no Add custom MCP server in the menu? Turn on Developer mode in Settings first).
 
 **Perplexity** (Pro, Max or Enterprise): Plugins or Customize, Connectors, Add custom, Add MCP connector, Remote. Name it Ticker and paste the server URL. Under Advanced, set Authentication to OAuth and Transport to Streamable HTTP, tick the box, then Add.
 
