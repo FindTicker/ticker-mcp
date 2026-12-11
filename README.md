@@ -69,7 +69,7 @@ A free account connects with a tool-call allowance. Paid plans raise it and open
 | `screen_events` | Upcoming events filtered and ranked by price, price change, listings, primary seats left, demand, sales, date and place |
 | `list_screen_columns` | The columns and preset screens a screen can use |
 | `search_events` | Events by name, performer, venue or date, with their ids |
-| `get_event_analytics` | Every number Ticker holds for one event, now or on past dates |
+| `get_event_analytics` | Every number Ticker holds for one event, now or on past dates; with view `fees`, the buyer fees marketplaces add, for one event or over time |
 | `get_event_bundle` | One event's headline numbers, price history and top sections in one call |
 | `get_event_chart` | An event's price or demand history as a series, with a chart image |
 | `get_event_sections` | Section prices and listings for one event, before and after fees, now and over the last 7 days |
@@ -80,7 +80,6 @@ A free account connects with a tool-call allowance. Paid plans raise it and open
 | `get_performer_analytics` | A performer's numbers and history across their shows |
 | `get_venue_schedule` | A venue's upcoming events with sale dates and the lowest price |
 | `check_coverage` | Up to 1,000 events at once, by id or event link: the event each one names and the markets Ticker reads for it |
-| `get_sh_fee_index` | The fee rate StubHub adds to listings, as an index over time or as one event's rate |
 | `research_event` | Recent dated news coverage of an event and its performers |
 | `search_docs` | The parts of Ticker's docs that answer a question, each with its page and heading |
 | `watch_event`, `unwatch_event`, `list_watchlist` | Star an event and set its alerts, stop watching, list what you watch |
