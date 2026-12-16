@@ -2,7 +2,69 @@
 
 Ticket market data for ticket brokers, inside the AI you already use. Connect Claude, ChatGPT, Cursor, Perplexity or any MCP client, sign in with your Ticker account, and ask in plain words.
 
-What your AI reads through it:
+What it covers, in one page: [findticker.com/ticket-market-data-mcp](https://findticker.com/ticket-market-data-mcp?utm_source=github&utm_medium=readme). Setup guides for every client: [findticker.com/docs/mcp](https://findticker.com/docs/mcp?utm_source=github&utm_medium=readme).
+
+## Questions brokers ask
+
+### Is there an MCP server for ticket brokers?
+
+Yes. Ticker runs a hosted MCP server at `https://api.findticker.com/mcp`. Add it to Claude, ChatGPT, Cursor, Perplexity or any MCP client, sign in once, and ask about completed sales, primary seats, section prices and demand on upcoming events.
+
+### Can ChatGPT or Claude see live ticket resale prices?
+
+Yes, once Ticker is connected. Your AI reads each section's asking prices before and after fees, marketplace by marketplace, with face value beside them, now and over the last 7 days.
+
+### Can my AI see what tickets sold for?
+
+Yes. `get_sales` returns completed resale sales with their sale time, section, row, tickets and listed price, for one event, performer or venue, or ranked across the market.
+
+### Can it tell me how many primary seats are left in each section?
+
+Yes. `get_event_sections_live` returns the open seats in each section of an event on the primary market, with the lowest, median and highest price and the section's capacity.
+
+### Do I need an API key?
+
+No. The server signs you in with OAuth: your client opens findticker.com, you approve access, and the client keeps a short-lived token that refreshes itself.
+
+### Can I try it for free?
+
+Yes. A free Ticker account connects with a tool-call allowance. Paid plans raise it and open more markets.
+
+## Worked examples
+
+Ask in your own words. Your AI picks the tools; these are the calls it makes and what comes back.
+
+### 1. Where is the primary market moving?
+
+Ask: "Which events had the most primary seats taken in the last 24 hours?"
+
+Your AI calls `get_sales` with a market-wide ranking over 24 hours. You get the events ranked by primary seats taken in that window.
+
+### 2. Sold comps for one section
+
+Ask: "Show completed sales in section 104 of this event this week, with row and listed price."
+
+Your AI calls `search_events` to find the event, then `get_sales` for it. You get each completed sale with its sale time, section, row, tickets and listed price.
+
+### 3. Seats left by section
+
+Ask: "How many seats are open in each section on the primary market, and which sections lost the most since Monday?"
+
+Your AI calls `get_event_sections_live` for now and for Monday, and compares the two. You get each section's open seats, prices and capacity, and the sections that lost the most.
+
+### 4. The cheapest seat in every section
+
+Ask: "What is the lowest asking price after fees in each section of this event, marketplace by marketplace?"
+
+Your AI calls `get_event_sections`. You get one row per section with each marketplace's prices and tickets side by side, before and after fees.
+
+### 5. One seat's history
+
+Ask: "Show every change to seat 12 in row F of section 104 at this event."
+
+Your AI calls `get_event_seats` with the history view. You get each change to that seat on the primary market: when it was listed, repriced or went off sale.
+
+## What your AI reads
 
 - Completed resale sales by section and row, on one event or ranked across the market.
 - Primary seats taken by section and how that changed over time, with the seats each presale and the public on sale released.
@@ -91,14 +153,6 @@ A free account connects with a tool-call allowance. Paid plans raise it and open
 Parameters for every tool: [findticker.com/docs/tools](https://findticker.com/docs/tools?utm_source=github&utm_medium=readme).
 
 Every tool also takes an optional `intent`: the goal of the call in a few words, which your AI writes. We recommend sending it. A call without it still answers, on every client.
-
-## Five prompts brokers use
-
-1. Which events had the most primary seats taken in the last 24 hours?
-2. Show completed sales in section 104 of this event this week, with row and listed price.
-3. What is the lowest asking price after fees in each section of this event, marketplace by marketplace?
-4. How many seats are open in each section on the primary market, and which sections lost the most since Monday?
-5. Show every change to seat 12 in row F of section 104 at this event.
 
 ## Docs and support
 
