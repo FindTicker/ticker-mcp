@@ -44,7 +44,7 @@ Your AI calls `get_sales` with a market-wide ranking over 24 hours. You get the 
 
 Ask: "Show completed sales in section 104 of this event this week, with row and listed price."
 
-Your AI calls `search_events` to find the event, then `get_sales` for it. You get each completed sale with its sale time, section, row, tickets and listed price.
+Your AI calls `search_events` to find the event, then `get_sales` for it. You get each recorded sale with its sale time, section, row, tickets and listed price.
 
 ### 3. Seats left by section
 
